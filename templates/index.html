@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pain Logger Prototype</title>
+</head>
+<body>
+    <h1>記録アプリ</h1>
+    <form method="POST">
+        <label>日付: <input type="date" name="date" value="{{ today }}"></label><br>
+        <label>痛み(0-10): <input type="number" name="pain_level" min="0" max="10"></label><br>
+        <label>メモ: <textarea name="comment"></textarea></label><br>
+        <button type="submit">送信</button>
+    </form>
+    {% if message %}
+        <p style="color:red">{{ message }}</p>
+        <p>確認: {{ data.pain_level }}</p>
+    {% endif %}
+</body>
+</html>
